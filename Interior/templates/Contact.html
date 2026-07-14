@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Cozy Designs</title>
+    <!-- Links to your matching contact stylesheet via Django static -->
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="logo">COZY DESIGNS</div>
+        <nav>
+            <!-- Converted static HTML links to matched dynamic Django URL tags -->
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'living_room' %}">Living Room</a>
+            <a href="{% url 'kitchen' %}">Kitchen</a>
+        </nav>
+    </header>
+
+    <!-- Main Contact Section Layout -->
+    <main class="contact-section">
+        <div class="container grid-2">
+            
+            <!-- Left Side: Contact Information & Hours -->
+            <div class="contact-info-panel">
+                <h1>Let's Connect</h1>
+                <p class="intro-p">Ready to bring your dream space to life? Get in touch with our design team today to book your initial consultation strategy session.</p>
+                
+                <div class="info-block">
+                    <h3>Our Studio Location</h3>
+                    <p>123 Interior Design Way, Suite 400<br>Metropolis, NY 10001</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>Direct Contact</h3>
+                    <p><strong>Phone:</strong> (+234) 8127221761<br><strong>Email:</strong> nelsonKing984@gmail.com</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>Consultation Hours</h3>
+                    <p>Monday – Friday: 9:00 AM – 6:00 PM<br>Saturday: By Appointment Only<br>Sunday: Closed</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Intake & Inquiry Form -->
+            <div class="contact-form-panel">
+                <h2>Request a Design Consultation</h2>
+                
+                {% if messages %}
+                    <div class="messages" style="margin-bottom: 20px;">
+                        {% for message in messages %}
+                        <div style="padding: 10px; margin-bottom: 10px; border-radius: 5px; {% if message.tags == 'success' %}background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;{% else %}background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% endif %}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Swapped dummy action to match your dynamic contact URL path -->
+                <form action="{% url 'contact' %}" method="POST" class="inquiry-form">
+                    <!-- Mandatory Django Cross-Site Request Forgery security token -->
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="full_name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAddress">Email Address</label>
+                        <input type="email" id="emailAddress" name="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectType">Project Type Focus</label>
+                        <select id="projectType" name="project_type">
+                            <option value="living_room">Living Room Renovation</option>
+                            <option value="kitchen">Bespoke Kitchen Upgrade</option>
+                            <option value="complete">Complete Structural Interior Design</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userMessage">Tell Us About Your Project Vision</label>
+                        <textarea id="userMessage" name="vision" rows="5" placeholder="Share any specific styles, timelines, or requirements you have in mind..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Consultation Request</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

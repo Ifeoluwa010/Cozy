@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Portfolio | Cozy Designs</title>
+    <!-- Links to your shared stylesheet via Django static -->
+    <link rel="stylesheet" href="{% static 'kitchen.css' %}">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="logo">COZY DESIGNS</div>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'living_room' %}">Living Room</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Portfolio Intro Banner -->
+    <section class="portfolio-intro">
+        <div class="container">
+            <h1>Culinary Excellence</h1>
+            <p>Explore our bespoke kitchen layouts blending high-end smart utility with stunning artistic natural textures.</p>
+            
+            <!-- Category Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active">All Kitchens</button>
+                <button class="filter-btn">Modern Chef</button>
+                <button class="filter-btn">Compact Luxury</button>
+                <button class="filter-btn">Warm Culinary</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Project Grid -->
+    <section class="portfolio-grid-section">
+        <div class="container">
+            <div class="portfolio-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/kitchen1.jpg' %}" alt="Modern Marble Kitchen">
+                    </div>
+                    <div class="project-info">
+                        <h3>The Onyx Island</h3>
+                        <p>Deep marble waterfall countertops meets concealed task lighting.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card"> 
+                    <div class="project-image">
+                        <img src="{% static 'images/Kitchen2.jpg' %}" alt="Warm Wood Accent Kitchen">
+                    </div>
+                    <div class="project-info">
+                        <h3>Nordic Hearth</h3>
+                        <p>Natural oak finishes mixed with pristine white seamless storage.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/Kitchen.jpg' %}" alt="Industrial Luxury Kitchen">
+                    </div>
+                    <div class="project-info">
+                        <h3>Urban Bistro</h3>
+                        <p>Matte black fixtures combined with raw exposed beam framing.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/kitchen4.jpg' %}" alt="Bright Minimalist Kitchen">
+                    </div>
+                    <div class="project-info">
+                        <h3>The Bright Pavillion</h3>
+                        <p>Integrated premium smart appliances beneath crisp glass windows.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Elevate Your Kitchen?</h2>
+            <p>Let's map out a premium space designed around how you cook and entertain.</p>
+            <!-- Updated static link to dynamic template tag -->
+            <a href="{% url 'contact' %}" class="cta-btn">Start Your Project</a>
+        </div>
+    </section>
+
+</body>
+</html>
